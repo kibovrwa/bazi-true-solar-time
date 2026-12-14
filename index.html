@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BaZi Four Pillars and True Solar Time: A Practical Guide</title>
+<meta name="description" content="How a BaZi four-pillars chart is built, why birth time must be corrected to true solar time, and a small Python script that shows the correction.">
+<link rel="canonical" href="https://kibovrwa.github.io/bazi-true-solar-time/">
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.35rem .6rem;text-align:left}code,pre{background:#f4f4f4;padding:.1rem .3rem}pre{padding:.8rem;overflow:auto}</style></head><body>
+<h1>BaZi four pillars and true solar time: a practical guide</h1>
+<p>BaZi (八字, "eight characters") is a traditional Chinese birth-chart framework. A chart is built from the year, month, day, and hour of birth; each pair (a "pillar") is one Heavenly Stem and one Earthly Branch. It is a framework for structured self-reflection, not a forecasting tool.</p>
+<p>The free calculator at <a href="https://bazibrief.com/">bazibrief.com</a> computes the four pillars from birth date, time, and city with no account. Its <a href="https://bazibrief.com/methodology">methodology page</a> documents every correction, and the <a href="https://bazibrief.com/sample-brief">sample brief</a> shows a complete worked chart.</p>
+<h2>The four pillars</h2>
+<table><tr><th>Pillar</th><th>Built from</th><th>Notes</th></tr>
+<tr><td>Year</td><td>Solar year, starting at Li Chun (Sun at 315° ecliptic longitude)</td><td>A January birth usually falls in the previous BaZi year</td></tr>
+<tr><td>Month</td><td>Solar term, not calendar month</td><td>Twelve months, each opening at a 30° step of solar longitude</td></tr>
+<tr><td>Day</td><td>Day count in the 60-day cycle</td><td>Tradition differs on when the day turns; one common rule changes it at 23:00</td></tr>
+<tr><td>Hour</td><td>Two-hour branch (子 covers 23:00–00:59)</td><td>Read against corrected solar time</td></tr></table>
+<p>The <strong>day master</strong> is the Heavenly Stem of the day pillar. It is the reference point; the other seven characters are described relative to it (the "ten gods"), and the Earthly Branches carry hidden stems.</p>
+<h2>Why true solar time</h2>
+<p>Clock time is political: a time zone is a wide band sharing one offset. Solar time is local. Two things separate them.</p>
+<ol><li><strong>Longitude correction.</strong> The Earth turns one degree of longitude in four minutes, so the correction is longitude × 4 minutes (east adds, west subtracts).</li>
+<li><strong>Equation of time.</strong> The Sun runs fast and slow through the year, about a quarter of an hour either way, because Earth's orbit is elliptical and its axis is tilted.</li></ol>
+<p>Historic daylight-saving rules matter too: a 1978 Berlin birth uses the offset Berlin actually used that winter, taken from the IANA time zone database.</p>
+<h2>Try it</h2>
+<pre>python3 true_solar_time.py 2000-01-07T12:00 Europe/London -0.1278
+# true solar time: 2000-01-07 11:53</pre>
+<p>Source and full write-up: <a href="https://github.com/kibovrwa/bazi-true-solar-time">github.com/kibovrwa/bazi-true-solar-time</a>.</p>
+<h2>More</h2>
+<ul><li><a href="https://bazibrief.com/">Free BaZi calculator</a></li><li><a href="https://bazibrief.com/methodology">True solar time methodology</a></li><li><a href="https://bazibrief.com/sample-brief">Sample BaZi brief</a></li><li><a href="https://bazibrief.com/2027-fire-goat">2027 Fire Goat (Ding Wei) yearly map</a></li></ul>
+<p><small>BaZi is a traditional system of correspondence. Nothing here forecasts events or advises on money, health, or law. City data used by the calculator: © GeoNames, CC BY 4.0.</small></p></body></html>
